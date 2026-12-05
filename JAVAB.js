@@ -494,3 +494,21 @@ function showToast(title, message) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+// Pase personalizado: ?p=1 a ?p=4 muestra "Invitación válida para N persona(s)"
+(function () {
+    function init() {
+        const badge = document.getElementById('passBadge');
+        if (!badge) return;
+        let n = parseInt(new URLSearchParams(location.search).get('p'), 10);
+        if (!n) { const m = location.hash.match(/^#p(\d+)$/); if (m) n = parseInt(m[1], 10); }
+        if (!n || n < 1 || n > 20) return;
+        document.getElementById('passNum').textContent = String(n);
+        const words = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+        document.getElementById('passUnit').textContent = (words[n] || String(n)) + (n === 1 ? ' persona' : ' personas');
+        document.getElementById('passAdm').textContent = n === 1 ? 'pase' : 'pases';
+        badge.hidden = false;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
